@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AuraFocus — Aesthetic Cloud Study & Mood Space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="calm">
+  <!-- Ornamen Mesh Pastel Bergerak -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+  <div id="confetti-container" class="confetti-container"></div>
+
+  <main class="container">
+    <!-- Top Bar / Header -->
+    <header class="glass-card header-card">
+      <div class="header-left">
+        <div class="pill-row">
+          <span class="badge">☁️ IaaS Cloud Web App</span>
+          <span class="badge badge-live"><span class="dot"></span> Server Online</span>
+        </div>
+        <h1 id="greeting">Selamat Belajar, Nabilanisa ✨</h1>
+        <p id="current-date" class="subtitle">Memuat tanggal...</p>
+      </div>
+
+      <div class="header-right">
+        <div class="mini-stat-card">
+          <span class="mini-label">Sesi Fokus</span>
+          <strong id="session-count" class="mini-value">0 Sesi</strong>
+          <button id="reset-session-btn" class="tiny-link" type="button">Reset</button>
+        </div>
+        <div class="mini-stat-card">
+          <span class="mini-label">Waktu Lokal</span>
+          <strong id="live-clock" class="mini-value accent-text">00:00:00</strong>
+        </div>
+      </div>
+    </header>
+
+    <!-- Grid Utama -->
+    <section class="main-grid">
+      <!-- Kolom Kiri -->
+      <div class="left-column">
+        <!-- Kartu Focus Timer dengan Circular Ring -->
+        <article class="glass-card timer-card">
+          <div class="card-top">
+            <div>
+              <h2>Focus Timer</h2>
+              <p class="card-desc">Atur ritme belajar & istirahatmu</p>
+            </div>
+            <div class="mode-switch">
+              <button class="mode-btn active" data-mode="focus" data-minutes="25">Focus 25m</button>
+              <button class="mode-btn" data-mode="short" data-minutes="5">Break 5m</button>
+              <button class="mode-btn" data-mode="long" data-minutes="15">Long 15m</button>
+            </div>
+          </div>
+
+          <div class="ring-container">
+            <svg class="progress-ring" width="220" height="220">
+              <defs>
+                <linearGradient id="pastelGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f598c4" />
+                  <stop offset="50%" stop-color="#b88cff" />
+                  <stop offset="100%" stop-color="#7fd8be" />
+                </linearGradient>
+              </defs>
+              <circle class="progress-ring-bg" cx="110" cy="110" r="94" />
+              <circle id="progress-ring-circle" class="progress-ring-fill" cx="110" cy="110" r="94" />
+            </svg>
+            <div class="ring-center">
+              <span id="mode-tag" class="ring-tag">DEEP FOCUS</span>
+              <div id="timer-display" class="timer-display">25:00</div>
+              <p id="timer-status" class="timer-status">Siap memulai sesi</p>
+            </div>
+          </div>
+
+          <div class="timer-controls">
+            <button id="start-btn" class="btn btn-primary">▶ Mulai Sesi</button>
+            <button id="pause-btn" class="btn btn-secondary">⏸ Jeda</button>
+            <button id="reset-btn" class="btn btn-ghost">↺ Reset</button>
+          </div>
+
+          <!-- Ambient Sound Mini Bar -->
+          <div class="sound-bar">
+            <span class="sound-label">🎧 Suara Latar:</span>
+            <div class="sound-buttons">
+              <button class="sound-btn active" data-sound="off" type="button">🔇 Off</button>
+              <button class="sound-btn" data-sound="rain" type="button">🌧️ Rain</button>
+              <button class="sound-btn" data-sound="breeze" type="button">🍃 Breeze</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Kartu Mood & Theme Switcher -->
+        <article class="glass-card mood-card">
+          <div class="card-top">
+            <div>
+              <h2>Mood & Aura Theme</h2>
+              <p class="card-desc">Klik mood untuk mengubah nuansa warna web</p>
+            </div>
+            <span id="current-mood-badge" class="mood-pill">🌸 Calm Aura</span>
+          </div>
+
+          <div class="mood-grid">
+            <button class="mood-btn active" data-mood="calm" data-label="🌸 Calm Aura">
+              <span class="emoji">🌸</span>
+              <span>Calm</span>
+            </button>
+            <button class="mood-btn" data-mood="focused" data-label="💜 Lavender Focus">
+              <span class="emoji">✨</span>
+              <span>Focused</span>
+            </button>
+            <button class="mood-btn" data-mood="motivated" data-label="🍑 Peach Energy">
+              <span class="emoji">🌷</span>
+              <span>Motivated</span>
+            </button>
+            <button class="mood-btn" data-mood="tired" data-label="🌿 Mint Recharge">
+              <span class="emoji">🧸</span>
+              <span>Need Rest</span>
+            </button>
+          </div>
+
+          <div class="quote-box">
+            <span class="quote-mark">“</span>
+            <p id="mood-quote">Pelan-pelan tapi konsisten jauh lebih berarti daripada terburu-buru.</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Kolom Kanan: Daily Checklist + Quick Notes -->
+      <div class="right-column">
+        <article class="glass-card tasks-card">
+          <div class="card-top">
+            <div>
+              <h2>Today's Target</h2>
+              <p class="card-desc">Checklist progres harian & deployment</p>
+            </div>
+            <span id="task-counter" class="counter-pill">0/0 Selesai</span>
+          </div>
+
+          <div class="task-progress-box">
+            <div class="task-progress-header">
+              <span>Progres Penyelesaian</span>
+              <strong id="task-percent">0%</strong>
+            </div>
+            <div class="task-bar-track">
+              <div id="task-bar-fill" class="task-bar-fill"></div>
+            </div>
+          </div>
+
+          <form id="task-form" class="task-form">
+            <input
+              type="text"
+              id="task-input"
+              placeholder="Tambah target baru (misal: Uji akses IP VPS)..."
+              autocomplete="off"
+              required
+            />
+            <button type="submit" class="btn btn-primary">+ Tambah</button>
+          </form>
+
+          <ul id="task-list" class="task-list"></ul>
+
+          <div class="tasks-footer">
+            <span class="hint-text">✨ Klik checkbox untuk selebrasi selesai</span>
+            <button id="clear-done-btn" class="text-btn" type="button">Bersihkan selesai</button>
+          </div>
+        </article>
+
+        <!-- Kartu Catatan Cepat Harian -->
+        <article class="glass-card notes-card">
+          <div class="card-top">
+            <div>
+              <h2>Quick Study Note</h2>
+              <p class="card-desc">Catatan singkat atau poin penting hari ini</p>
+            </div>
+            <span id="note-status" class="note-badge">Tersimpan</span>
+          </div>
+
+          <textarea
+            id="quick-note"
+            class="note-textarea"
+            rows="3"
+            placeholder="Tulis catatan singkat, ide, atau poin penting di sini..."
+          ></textarea>
+
+          <div class="note-actions">
+            <button id="save-note-btn" class="btn btn-secondary btn-sm" type="button">Simpan Catatan</button>
+            <button id="clear-note-btn" class="text-btn" type="button">Hapus catatan</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <p>AuraFocus • Cloud Computing Project (Infrastructure as a Service / VPS Deployment)</p>
+    </footer>
+  </main>
+
+  <!-- Toast Notifikasi -->
+  <div id="toast" class="toast">Tersimpan!</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
